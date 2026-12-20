@@ -126,6 +126,7 @@ public final class ArsenalPlugin extends JavaPlugin {
         accountsFile.reload();
         scoreboardFile.reload();
         weapons.load();
+        events.start();
         announcements.start();
         board.start();
     }
