@@ -1,6 +1,6 @@
 # ArsenalCore 3.0
 
-[![Build](https://github.com/buildwithbanerjee/ArsenalCore/actions/workflows/build.yml/badge.svg)](https://github.com/buildwithbanerjee/ArsenalCore/actions/workflows/build.yml)
+[![Build](https://github.com/buildwithbanerjee/ArsenalCore/actions/workflows/main.yml/badge.svg)](https://github.com/buildwithbanerjee/ArsenalCore/actions/workflows/main.yml)
 
 A custom Paper plugin with **7 legendary weapons** (each with a left-click and a right-click ability), plus
 **announcements, events, rewards, admin account control, messages and a scoreboard** – everything is
@@ -10,7 +10,15 @@ configured through `.yml` files, no code changes needed.
 - **Java:** 21
 - **Dependencies:** none (PlaceholderAPI optional)
 
-## New in 3.0 (development)\n\n- **Weapon mastery progression** – every custom weapon tracks its own persistent XP and level for each player.\n- Successful ability use and eligible kills award configurable XP.\n- Mastery levels have configurable XP thresholds and a configurable level cap.\n- `/arsenal mastery` shows your mastery across all weapons; admins can inspect another online player with `/arsenal mastery <player>`.\n- Progress is saved to `plugins/ArsenalCore/data/mastery.yml` and survives restarts.\n\n## Existing 2.0 features
+## New in 3.0 (development)
+
+- **Weapon mastery progression** – every custom weapon tracks its own persistent XP and level for each player.
+- Successful ability use and eligible kills award configurable XP.
+- Mastery levels have configurable XP thresholds and a configurable level cap.
+- `/arsenal mastery` shows your mastery across all weapons; admins can inspect another online player with `/arsenal mastery <player>`.
+- Progress is saved to `plugins/ArsenalCore/data/mastery.yml` and survives restarts.
+
+## Existing 2.0 features
 
 - **Ability ready alerts** – sound + action bar + chat when a long cooldown (like the 30 minute ultimate) is ready again
 - **Event boss bar** – live countdown bar at the top of the screen during every event (colour/style per event)
@@ -148,7 +156,8 @@ Players can hide it with `/arsenal board`; it can be turned off per world.
 | Command | Who | What |
 |---|---|---|
 | `/daily` | everyone | claim the daily reward |
-| `/arsenal board` | everyone | show/hide scoreboard |\n| `/arsenal mastery [player]` | everyone; other-player lookup requires admin | view weapon mastery |
+| `/arsenal board` | everyone | show/hide scoreboard |
+| `/arsenal mastery [player]` | everyone; other-player lookup requires admin | view weapon mastery |
 | `/arsenal mute` | everyone | mute auto announcements |
 | `/arsenal give <player> <weapon\|all> [amount]` | admin | give weapons |
 | `/arsenal gui` | admin | weapon menu (click to get) |
