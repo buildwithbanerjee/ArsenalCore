@@ -84,7 +84,7 @@ public class ArsenalCommand implements TabExecutor {
                         plugin.messages().send(sender, "general.player-not-found", "player", args[1]);
                         return true;
                     }
-                    plugin.mastery().show(sender instanceof Player p ? p : target, target);
+                    plugin.mastery().show(sender, target);
                     return true;
                 }
                 Player target = viewer;
