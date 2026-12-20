@@ -5,8 +5,8 @@ import dev.buildwithbanerjee.arsenal.util.Text;
 import dev.buildwithbanerjee.arsenal.weapon.Weapon;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Player;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
 
 import java.io.File;
 import java.io.IOException;
@@ -101,7 +101,6 @@ public final class MasteryManager {
     }
 
     public void show(CommandSender viewer, Player target) {
-        String name = target.getName();
         viewer.sendMessage(Text.color("&8&m----------&r &b&lWeapon Mastery &8&m----------"));
         boolean any = false;
         for (Weapon weapon : plugin.weapons().all()) {
