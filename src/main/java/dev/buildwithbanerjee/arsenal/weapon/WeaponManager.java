@@ -275,6 +275,8 @@ public class WeaponManager {
             plugin.discord().send("ultimates", plugin.messages().get("discord.ultimate",
                     "player", player.getName(), "ability", abilityName, "weapon", weapon.displayName()));
         }
+        plugin.mastery().award(player, weapon,
+                plugin.getConfig().getLong("mastery.xp-per-ability", 5L), "ability");
         scheduleReadyNotice(player, weapon, click, abilityName, cooldown);
         return true;
     }
