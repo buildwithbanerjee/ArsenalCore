@@ -12,6 +12,7 @@ import dev.buildwithbanerjee.arsenal.listener.PlayerListener;
 import dev.buildwithbanerjee.arsenal.listener.ProtectionListener;
 import dev.buildwithbanerjee.arsenal.util.DiscordWebhook;
 import dev.buildwithbanerjee.arsenal.util.PapiHook;
+import dev.buildwithbanerjee.arsenal.util.WatermarkManager;
 import dev.buildwithbanerjee.arsenal.listener.WeaponListener;
 import dev.buildwithbanerjee.arsenal.reward.RewardManager;
 import dev.buildwithbanerjee.arsenal.weapon.WeaponManager;
@@ -41,6 +42,7 @@ public final class ArsenalPlugin extends JavaPlugin {
     private RewardManager rewards;
     private BoardManager board;
     private DiscordWebhook discord;
+    private WatermarkManager watermark;
 
     @Override
     public void onEnable() {
@@ -66,6 +68,7 @@ public final class ArsenalPlugin extends JavaPlugin {
         events = new EventManager(this, eventsFile);
         announcements = new AnnouncementManager(this, announcementsFile);
         board = new BoardManager(this, scoreboardFile);
+        watermark = new WatermarkManager(this);
 
         getServer().getPluginManager().registerEvents(new WeaponListener(this), this);
         getServer().getPluginManager().registerEvents(new PlayerListener(this), this);
@@ -83,6 +86,7 @@ public final class ArsenalPlugin extends JavaPlugin {
         events.start();
         announcements.start();
         board.start();
+        watermark.start();
 
         long saveTicks = Math.max(60, getConfig().getLong("cooldowns.autosave-seconds", 300)) * 20L;
         getServer().getScheduler().runTaskTimer(this, () -> {
@@ -107,6 +111,9 @@ public final class ArsenalPlugin extends JavaPlugin {
         if (board != null) {
             board.shutdown();
         }
+        if (watermark != null) {
+            watermark.stop();
+        }
         if (cooldowns != null) {
             cooldowns.save();
         }
@@ -129,6 +136,7 @@ public final class ArsenalPlugin extends JavaPlugin {
         events.start();
         announcements.start();
         board.start();
+        watermark.start();
     }
 
     public Messages messages() {
