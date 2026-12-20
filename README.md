@@ -1,5 +1,7 @@
 # ArsenalCore
 
+[![Build](https://github.com/buildwithbanerjee/ArsenalCore/actions/workflows/build.yml/badge.svg)](https://github.com/buildwithbanerjee/ArsenalCore/actions/workflows/build.yml)
+
 A custom Paper plugin with **7 legendary weapons** (each with a left-click and a right-click ability), plus
 **announcements, events, rewards, admin account control, messages and a scoreboard** – everything is
 configured through `.yml` files, no code changes needed.
@@ -178,6 +180,18 @@ Aliases: `/ars`, `/weapons`. Tab completion is included.
 mvn package
 ```
 The jar is created in `target/ArsenalCore-2.0.0.jar`.
+
+### Automatic builds (GitHub Actions)
+
+Every push and pull request to `main` is built automatically (`.github/workflows/build.yml`):
+the YAML config files are validated, the plugin is compiled with Java 21, and the jar is uploaded as a build
+artifact (Actions tab -> latest run -> Artifacts, kept for 30 days).
+
+To publish a release with the jar attached, push a version tag:
+```
+git tag v2.0.0
+git push origin v2.0.0
+```
 
 ---
 
