@@ -1,0 +1,32 @@
+# =====================================================================
+#  ArsenalCore - scoreboard.yml   (sidebar board)
+#  Max 15 lines. Every line must be different (add &r or spaces to repeat a blank line).
+#  Placeholders:
+#    %player% %online% %max_players% %world% %ping% %health%
+#    %kills% %mob_kills% %deaths%
+#    %weapon% %left_ability% %right_ability% %left_cooldown% %right_cooldown%
+#    %event% %event_time% %event_kills% %daily%
+#  Players can hide it with /arsenal board
+# =====================================================================
+
+enabled: true
+update-ticks: 20          # 20 ticks = 1 second
+disabled-worlds: []
+
+title: "&b&lYOUR SERVER"
+
+lines:
+  - "&7&m------------------"
+  - "&fPlayer: &b%player%"
+  - "&fOnline: &a%online%&7/&a%max_players%"
+  - "&fPing: &e%ping%ms"
+  - " "
+  - "&fWeapon: %weapon%"
+  - "&7 Left: &f%left_cooldown%"
+  - "&7 Right: &f%right_cooldown%"
+  - "&r "
+  - "&fKills: &c%kills% &7| &fDeaths: &c%deaths%"
+  - "&fEvent: %event% &7%event_time%"
+  - "&fDaily: %daily%"
+  - "&7&m------------------&r"
+  - "&bplay.yourserver.net"

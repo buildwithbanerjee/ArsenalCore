@@ -1,0 +1,50 @@
+# =====================================================================
+#  ArsenalCore - accounts.yml   (ADMIN ACCESS CONTROL)
+#
+#  Only the accounts listed here can use admin commands in game.
+#  Being OP is NOT enough (unless op-bypass is true).
+#
+#  The server console is always allowed. On Pterodactyl (or any host panel)
+#  only people with panel access can open the console or the File Manager,
+#  so only they can:
+#    - edit this file, and
+#    - run the console-only commands below (by default: account management).
+#  There is no in-game way to add yourself to this list.
+#
+#  After editing: /arsenal reload (from console or as an OWNER) or restart.
+#  Find a player's UUID: https://mcuuid.net  or check usercache.json on the server.
+# =====================================================================
+
+settings:
+  # true  = only listed accounts are admins (recommended)
+  # false = fall back to the normal permission "arsenal.admin" (LuckPerms etc.)
+  require-listed-account: true
+
+  # Let every OP act as an admin. Keep false so a stolen OP cannot take over.
+  op-bypass: false
+
+  # Match by name when no uuid is set. Only safe on online-mode (premium) servers.
+  allow-name-match: false
+
+  # Command groups that ONLY the console / panel can run.
+  # Groups: give, cooldown, event, reward, announce, reload, account
+  console-only:
+    - account
+
+  # Write every admin action to plugins/ArsenalCore/logs/admin-actions.log
+  log-admin-actions: true
+
+# What each role may do. "*" = everything (except console-only groups).
+roles:
+  OWNER: ["*"]
+  ADMIN: ["give", "cooldown", "event", "reward", "announce", "reload"]
+  MOD: ["event", "announce"]
+
+# Admin accounts. The key is just a label.
+# You can also set "allowed:" on an account to override its role, e.g. allowed: ["event"]
+accounts:
+  owner:
+    name: "YourMinecraftName"
+    uuid: "00000000-0000-0000-0000-000000000000"
+    role: OWNER
+    enabled: true

@@ -1,0 +1,83 @@
+# =====================================================================
+#  ArsenalCore - rewards.yml
+#  Reward packs. Each pack can run console commands, give items and give custom weapons.
+#  Give manually: /arsenal reward give <player|all> <id>
+#  Used by: events.yml (event rewards), /daily, and first-join.
+#  Placeholders: %player% %uuid% %reward%
+#  items: "MATERIAL:amount"   weapons: ids from weapons.yml
+#  Commands run as the console, e.g. "eco give %player% 500" (needs an economy plugin).
+# =====================================================================
+
+daily:
+  enabled: true
+  reward: daily
+  cooldown-hours: 24
+
+first-join:
+  enabled: true
+  reward: starter
+
+rewards:
+
+  starter:
+    display-name: "&aStarter Kit"
+    items: ["STONE_SWORD:1", "BREAD:16", "TORCH:16"]
+    weapons: []
+    commands: []
+    message:
+      - "%prefix%&aWelcome! You received the %reward%&a."
+    broadcast: "&b&lSERVER &8» &7Welcome &f%player% &7to the server for the first time!"
+
+  daily:
+    display-name: "&eDaily Reward"
+    items: ["GOLDEN_APPLE:2", "EXPERIENCE_BOTTLE:8"]
+    weapons: []
+    commands: []
+    message:
+      - "&eYou claimed your %reward%&e!"
+    broadcast: ""
+
+  event_participation:
+    display-name: "&7Event Participation"
+    items: ["EXPERIENCE_BOTTLE:5"]
+    weapons: []
+    commands: []
+    message:
+      - "&7Thanks for joining the event! Here is a small reward."
+    broadcast: ""
+
+  event_first:
+    display-name: "&6&l1st Place"
+    items: ["DIAMOND:10", "ENCHANTED_GOLDEN_APPLE:1"]
+    weapons: []
+    commands: []
+    message:
+      - "&6You came &l1st&6! Enjoy your reward."
+    broadcast: "&6&lEVENT &8» &f%player% &7won 1st place!"
+
+  event_second:
+    display-name: "&f&l2nd Place"
+    items: ["DIAMOND:5"]
+    weapons: []
+    commands: []
+    message:
+      - "&fYou came &l2nd&f!"
+    broadcast: ""
+
+  event_third:
+    display-name: "&c&l3rd Place"
+    items: ["DIAMOND:3"]
+    weapons: []
+    commands: []
+    message:
+      - "&cYou came &l3rd&c!"
+    broadcast: ""
+
+  legendary_crate:
+    display-name: "&d&lLegendary Weapon"
+    items: []
+    weapons: ["lightning_sword"]
+    commands: []
+    message:
+      - "&dYou unlocked the &e&lLightning Sword&d!"
+    broadcast: "&d&lLEGENDARY &8» &f%player% &7unlocked a legendary weapon!"

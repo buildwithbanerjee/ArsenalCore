@@ -1,0 +1,260 @@
+# =====================================================================
+#  ArsenalCore - weapons.yml
+#  7 custom weapons. Every weapon has:
+#    left-click  -> a fast ability with a short cooldown (default 5s)
+#    right-click -> a big "ultimate" ability with a long cooldown (default 30 minutes)
+#
+#  type: picks the ability set. Allowed: LIGHTNING, INFERNO, FROST, SHADOW, VENOM, EARTH, ECLIPSE
+#  You may rename weapons, change the material/lore and tune every number.
+#  cooldown values are in SECONDS (1800 = 30 minutes).
+#  global-cooldown: true  -> one shared cooldown for the whole server
+#                   false -> every player has their own cooldown
+#  sound: any Minecraft sound key, for example "entity.lightning_bolt.thunder"
+#  Colours: &a &b &c ... and hex like &#FFAA00
+#
+#  Give a weapon:  /arsenal give <player> <weapon-id>
+# =====================================================================
+
+weapons:
+
+  # 1 ------------------------------------------------------------------
+  lightning_sword:
+    enabled: true
+    type: LIGHTNING
+    material: NETHERITE_SWORD
+    name: "&e&lLightning Sword"
+    custom-model-data: 0      # for a resource pack texture, 0 = none
+    glow: true
+    unbreakable: true
+    lore:
+      - "&7Forged inside a thunderstorm."
+      - ""
+      - "&eLeft Click &8» &f%left_name% &8(&7%left_cooldown%&8)"
+      - "&7Calls lightning where you are looking."
+      - ""
+      - "&eRight Click &8» &f%right_name% &8(&7%right_cooldown%&8)"
+      - "&7Changes the weather: clear <-> storm."
+    left-click:
+      name: "Lightning Strike"
+      cooldown: 5
+      global-cooldown: false
+      range: 40               # how far you can aim, in blocks
+      radius: 2.5             # damage radius around the strike
+      damage: 6.0             # extra damage (2.0 = one heart)
+      fire-seconds: 2
+      real-lightning: false   # true = real bolt that can start fires on blocks
+    right-click:
+      name: "Storm Caller"
+      cooldown: 1800          # 30 minutes
+      global-cooldown: false
+      thunder: true
+      weather-duration-seconds: 600
+      broadcast: true
+      sound: "entity.lightning_bolt.thunder"
+
+  # 2 ------------------------------------------------------------------
+  inferno_blade:
+    enabled: true
+    type: INFERNO
+    material: GOLDEN_SWORD
+    name: "&6&lInferno Blade"
+    custom-model-data: 0
+    glow: true
+    unbreakable: true
+    lore:
+      - "&7Still warm from the Nether."
+      - ""
+      - "&6Left Click &8» &f%left_name% &8(&7%left_cooldown%&8)"
+      - "&7Shoots a fireball that explodes in flames."
+      - ""
+      - "&6Right Click &8» &f%right_name% &8(&7%right_cooldown%&8)"
+      - "&7A ring of fire burns and pushes back everyone nearby."
+    left-click:
+      name: "Fireball"
+      cooldown: 5
+      speed: 1.6
+      damage: 5.0
+      splash-radius: 2.0
+      fire-seconds: 4
+      ignite-blocks: false
+      sound: "entity.blaze.shoot"
+    right-click:
+      name: "Flame Nova"
+      cooldown: 1800
+      radius: 6
+      damage: 8.0
+      fire-seconds: 5
+      sound: "entity.blaze.shoot"
+
+  # 3 ------------------------------------------------------------------
+  frost_fang:
+    enabled: true
+    type: FROST
+    material: DIAMOND_SWORD
+    name: "&b&lFrost Fang"
+    custom-model-data: 0
+    glow: true
+    unbreakable: true
+    lore:
+      - "&7Cut from eternal ice."
+      - ""
+      - "&bLeft Click &8» &f%left_name% &8(&7%left_cooldown%&8)"
+      - "&7Throws an ice shard that slows and freezes."
+      - ""
+      - "&bRight Click &8» &f%right_name% &8(&7%right_cooldown%&8)"
+      - "&7Freezes everyone around you in a blizzard."
+    left-click:
+      name: "Ice Shard"
+      cooldown: 5
+      speed: 2.0
+      damage: 4.0
+      slowness-seconds: 3
+      slowness-level: 2
+      freeze-seconds: 3
+      sound: "block.glass.break"
+    right-click:
+      name: "Blizzard"
+      cooldown: 1800
+      radius: 7
+      damage: 4.0
+      slowness-seconds: 6
+      slowness-level: 4
+      freeze-seconds: 6
+      sound: "entity.player.hurt_freeze"
+
+  # 4 ------------------------------------------------------------------
+  shadow_reaper:
+    enabled: true
+    type: SHADOW
+    material: NETHERITE_SWORD
+    name: "&8&lShadow &5&lReaper"
+    custom-model-data: 0
+    glow: true
+    unbreakable: true
+    lore:
+      - "&7It moves when nobody is watching."
+      - ""
+      - "&5Left Click &8» &f%left_name% &8(&7%left_cooldown%&8)"
+      - "&7Teleports you forward (never through walls)."
+      - ""
+      - "&5Right Click &8» &f%right_name% &8(&7%right_cooldown%&8)"
+      - "&7Invisibility + speed, and blinds nearby enemies."
+    left-click:
+      name: "Shadow Step"
+      cooldown: 5
+      distance: 8
+      sound: "entity.enderman.teleport"
+    right-click:
+      name: "Shadow Cloak"
+      cooldown: 1800
+      invisibility-seconds: 10
+      speed-seconds: 10
+      speed-level: 2
+      blind-radius: 6
+      blindness-seconds: 4
+      sound: "entity.illusioner.cast_spell"
+
+  # 5 ------------------------------------------------------------------
+  venom_edge:
+    enabled: true
+    type: VENOM
+    material: IRON_SWORD
+    name: "&a&lVenom Edge"
+    custom-model-data: 0
+    glow: true
+    unbreakable: true
+    lore:
+      - "&7Dipped in spider venom."
+      - ""
+      - "&aLeft Click &8» &f%left_name% &8(&7%left_cooldown%&8)"
+      - "&7Fires a poison dart."
+      - ""
+      - "&aRight Click &8» &f%right_name% &8(&7%right_cooldown%&8)"
+      - "&7Leaves a toxic cloud that poisons enemies (not you)."
+    left-click:
+      name: "Venom Dart"
+      cooldown: 5
+      speed: 2.5
+      arrow-damage: 2.0
+      poison-seconds: 5
+      poison-level: 2
+      sound: "entity.arrow.shoot"
+    right-click:
+      name: "Toxic Cloud"
+      cooldown: 1800
+      radius: 5
+      duration-seconds: 8
+      damage-per-second: 1.0
+      poison-seconds: 3
+      poison-level: 2
+      sound: "entity.splash_potion.break"
+
+  # 6 ------------------------------------------------------------------
+  earthshaker:
+    enabled: true
+    type: EARTH
+    material: NETHERITE_AXE
+    name: "&2&lEarth&6&lshaker"
+    custom-model-data: 0
+    glow: true
+    unbreakable: true
+    lore:
+      - "&7The ground remembers every swing."
+      - ""
+      - "&2Left Click &8» &f%left_name% &8(&7%left_cooldown%&8)"
+      - "&7Shockwave that knocks enemies in front of you away."
+      - ""
+      - "&2Right Click &8» &f%right_name% &8(&7%right_cooldown%&8)"
+      - "&7Launches everyone nearby into the air."
+    left-click:
+      name: "Shockwave"
+      cooldown: 5
+      range: 6
+      damage: 5.0
+      knockback: 1.4
+      sound: "entity.generic.explode"
+    right-click:
+      name: "Earthquake"
+      cooldown: 1800
+      radius: 8
+      damage: 7.0
+      launch-power: 1.1
+      slowness-seconds: 4
+      slowness-level: 2
+      sound: "entity.generic.explode"
+
+  # 7 ------------------------------------------------------------------
+  eclipse_scythe:
+    enabled: true
+    type: ECLIPSE
+    material: NETHERITE_HOE
+    name: "&5&lEclipse &d&lScythe"
+    custom-model-data: 0
+    glow: true
+    unbreakable: true
+    lore:
+      - "&7Feeds on souls."
+      - ""
+      - "&dLeft Click &8» &f%left_name% &8(&7%left_cooldown%&8)"
+      - "&7Drains a target and heals you."
+      - ""
+      - "&dRight Click &8» &f%right_name% &8(&7%right_cooldown%&8)"
+      - "&7Turns day into night (or night into day) + strength."
+    left-click:
+      name: "Soul Drain"
+      cooldown: 5
+      range: 12
+      damage: 6.0
+      heal-percent: 50
+      sound: "particle.soul_escape"
+    right-click:
+      name: "Eclipse"
+      cooldown: 1800
+      day-time: 1000
+      night-time: 14000
+      strength-seconds: 15
+      strength-level: 1
+      regeneration-seconds: 8
+      regeneration-level: 1
+      broadcast: true
+      sound: "entity.wither.spawn"

@@ -1,0 +1,27 @@
+# =====================================================================
+#  ArsenalCore - config.yml
+#  General settings. Weapons live in weapons.yml, texts in messages.yml.
+#  After editing any file run: /arsenal reload  (or restart the server)
+# =====================================================================
+
+weapons:
+  # Can weapon abilities hurt other players? (Mobs are always affected.)
+  # The world's own pvp setting is also respected.
+  pvp: true
+
+  # Hitting a mob/player with the weapon also triggers the left-click ability.
+  trigger-left-on-hit: true
+
+  # Stop chests/doors/buttons opening when you right-click them with a weapon.
+  block-interact-on-right-click: true
+
+  # Worlds where the weapons do nothing (for example a lobby or spawn world).
+  disabled-worlds:
+    - lobby
+
+cooldowns:
+  # Cooldowns longer than this are saved to disk so they survive a restart
+  # (the 30 minute weather cooldown keeps counting after a restart).
+  save-longer-than-seconds: 60
+  # How often cooldowns and reward data are saved, in seconds.
+  autosave-seconds: 300

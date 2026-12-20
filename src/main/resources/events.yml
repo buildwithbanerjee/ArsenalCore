@@ -1,0 +1,104 @@
+# =====================================================================
+#  ArsenalCore - events.yml
+#  Server events. One event runs at a time.
+#  Start by command:   /arsenal event start <id>
+#  Stop:               /arsenal event stop  (add "norewards" to skip rewards)
+#
+#  schedule:
+#    interval-minutes: start automatically every X minutes (0 = off)
+#    times: start at fixed times of day, server clock, 24h "HH:mm"
+#    min-players: only auto-start with at least this many players online
+#  weapon-cooldown-multiplier: 0.5 = cooldowns are half as long during the event
+#  effects: potion effects given to everyone online during the event (name:level)
+#  count-kills: ALL, PLAYERS, MOBS or NONE  (used for the top 3 rewards)
+#  rewards: reward ids from rewards.yml
+#  End message placeholders: %top1% %top1_kills% %top2% %top2_kills% %top3% %top3_kills%
+# =====================================================================
+
+settings:
+  scheduler-enabled: true
+
+events:
+
+  power_hour:
+    display-name: "&e&lPOWER HOUR"
+    duration-seconds: 900
+    weapon-cooldown-multiplier: 0.5
+    effects: []
+    count-kills: ALL
+    schedule:
+      enabled: true
+      interval-minutes: 0
+      times: ["18:00", "21:00"]
+      min-players: 2
+    start-title: "&e&lPOWER HOUR"
+    start-subtitle: "&7All weapon cooldowns are halved!"
+    start-messages:
+      - ""
+      - "&e&lEVENT &8» %event% &7has started for &f%duration%&7!"
+      - "&7Every weapon cooldown is &acut in half&7. Go wild."
+      - ""
+    end-messages:
+      - ""
+      - "&e&lEVENT &8» %event% &7is over!"
+      - "&71st &f%top1% &8(&7%top1_kills% kills&8)"
+      - "&72nd &f%top2% &8(&7%top2_kills% kills&8)"
+      - "&73rd &f%top3% &8(&7%top3_kills% kills&8)"
+      - ""
+    start-commands: []
+    end-commands: []
+    rewards:
+      participants: event_participation
+      top-1: event_first
+      top-2: event_second
+      top-3: event_third
+
+  pvp_frenzy:
+    display-name: "&c&lPVP FRENZY"
+    duration-seconds: 600
+    weapon-cooldown-multiplier: 1.0
+    effects: ["speed:1", "strength:1"]
+    count-kills: PLAYERS
+    schedule:
+      enabled: true
+      interval-minutes: 120
+      times: []
+      min-players: 4
+    start-title: "&c&lPVP FRENZY"
+    start-subtitle: "&7Speed + Strength for everyone. Most kills wins!"
+    start-messages:
+      - "&c&lEVENT &8» %event% &7started! Most player kills in &f%duration% &7wins."
+    end-messages:
+      - "&c&lEVENT &8» %event% &7ended! Winner: &f%top1% &8(&7%top1_kills% kills&8)"
+    start-commands: []
+    end-commands: []
+    rewards:
+      participants: ""
+      top-1: event_first
+      top-2: event_second
+      top-3: event_third
+
+  mob_hunt:
+    display-name: "&2&lMOB HUNT"
+    duration-seconds: 600
+    weapon-cooldown-multiplier: 0.75
+    effects: []
+    count-kills: MOBS
+    schedule:
+      enabled: false
+      interval-minutes: 0
+      times: []
+      min-players: 1
+    start-messages:
+      - "&2&lEVENT &8» %event% &7started! Kill the most mobs in &f%duration%&7."
+    end-messages:
+      - "&2&lEVENT &8» %event% &7ended! Top hunter: &f%top1% &8(&7%top1_kills% mobs&8)"
+    start-commands:
+      - "time set night"
+    end-commands:
+      - "time set day"
+    rewards:
+      participants: event_participation
+      top-1: event_first
+      top-2: ""
+      top-3: ""

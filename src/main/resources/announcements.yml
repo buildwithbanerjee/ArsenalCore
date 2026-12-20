@@ -1,0 +1,43 @@
+# =====================================================================
+#  ArsenalCore - announcements.yml
+#  Automatic messages sent every X seconds, one after another (or random).
+#  Each announcement can use chat lines, a title/subtitle and an action bar.
+#  Send one now: /arsenal announce <id>     One-off text: /arsenal broadcast <message>
+#  Placeholders: %player% %online%
+# =====================================================================
+
+settings:
+  enabled: true
+  interval-seconds: 300        # every 5 minutes
+  random-order: false
+  min-players: 1               # skip when fewer players are online
+  sound: "block.note_block.pling"
+  broadcast-format: "&8[&c&lBROADCAST&8] &f%message%"
+
+announcements:
+  welcome:
+    lines:
+      - ""
+      - "&b&lSERVER &8» &7Welcome &f%player%&7! There are &f%online% &7players online."
+      - "&7Type &f/daily &7to claim your free daily reward."
+      - ""
+  weapons:
+    lines:
+      - ""
+      - "&e&lWEAPONS &8» &7Find all &f7 legendary weapons&7, each with 2 powers!"
+      - "&7Left click = quick ability, right click = ultimate."
+      - ""
+    actionbar: "&e7 legendary weapons are waiting..."
+  discord:
+    lines:
+      - ""
+      - "&9&lDISCORD &8» &7Join our Discord: &fdiscord.gg/your-invite"
+      - ""
+  store:
+    permission: ""             # only send to players with this permission ("" = everyone)
+    lines:
+      - ""
+      - "&a&lSTORE &8» &7Support the server at &fstore.example.com"
+      - ""
+    title: ""
+    subtitle: ""

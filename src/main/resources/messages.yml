@@ -1,0 +1,95 @@
+# =====================================================================
+#  ArsenalCore - messages.yml
+#  Every text players see. Colours: &a &b ... or hex &#RRGGBB
+#  %prefix% is replaced with the prefix below. Set a message to "" to hide it.
+# =====================================================================
+
+prefix: "&8[&b&lArsenal&8] &7"
+
+general:
+  players-only: "%prefix%&cOnly players can use this."
+  unknown-command: "%prefix%&cUnknown sub-command. Use &f/arsenal help"
+  usage: "%prefix%&7Usage: &f%usage%"
+  player-not-found: "%prefix%&cPlayer &f%player% &cis not online."
+  invalid-number: "%prefix%&c'%value%' is not a valid number."
+  reloaded: "%prefix%&aAll configuration files reloaded."
+
+access:
+  denied: "%prefix%&cYou are not on the admin account list (accounts.yml)."
+  console-only: "%prefix%&cThis command can only be run from the server console / panel."
+  list-header: "%prefix%&fAdmin accounts:"
+  added: "%prefix%&aAdded &f%name% &aas &f%role%&a."
+  removed: "%prefix%&aRemoved &f%name%&a."
+  not-found: "%prefix%&cNo account named &f%name%&c."
+  bad-uuid: "%prefix%&c'%value%' is not a valid UUID."
+
+weapon:
+  # these four are shown on the action bar
+  used: "&a%ability% &7used! &8(&7cooldown %time%&8)"
+  cooldown: "&c%ability% &7is on cooldown: &e%time%"
+  cooldown-global: "&c%ability% &7is on a server-wide cooldown: &e%time%"
+  no-permission: "&cYou cannot use this weapon."
+  disabled-world: "&cWeapons are disabled in this world."
+  no-target: "&cNo target in sight."
+  no-space: "&cNo space to teleport."
+  # chat
+  unknown: "%prefix%&cUnknown weapon &f%weapon%&c. Use &f/arsenal list"
+  given: "%prefix%&aGave %weapon% &ato &f%player%&a."
+  received: "%prefix%&aYou received %weapon%&a!"
+  list-header: "%prefix%&fCustom weapons:"
+
+weather:
+  clear: "&eClear"
+  storm: "&9Storm"
+  broadcast: "%prefix%&f%player% &7used %weapon% &7and changed the weather to %weather%&7!"
+
+eclipse:
+  day: "&eDay"
+  night: "&5Night"
+  broadcast: "%prefix%&f%player% &7used %weapon% &7and turned the sky to %time%&7!"
+
+cooldown:
+  reset: "%prefix%&aCooldowns reset for &f%player%&a."
+
+events:
+  none: "&7None"
+  list-header: "%prefix%&fEvents:"
+  running: "%prefix%&aRunning: %event% &7(%time% left)"
+  already-running: "%prefix%&cAn event is already running. Stop it first."
+  not-running: "%prefix%&cNo event is running."
+  unknown: "%prefix%&cUnknown event &f%id%&c."
+
+rewards:
+  list-header: "%prefix%&fReward packs:"
+  given: "%prefix%&aGave reward &f%reward% &ato &f%player%&a."
+  unknown: "%prefix%&cUnknown reward &f%reward%&c."
+  daily-claimed: "%prefix%&aDaily reward claimed! Come back tomorrow."
+  daily-wait: "%prefix%&7You can claim your next daily reward in &e%time%&7."
+  daily-disabled: "%prefix%&cDaily rewards are disabled."
+
+announcements:
+  unknown: "%prefix%&cUnknown announcement &f%id%&c."
+  muted: "%prefix%&7Auto announcements &cmuted&7 for you."
+  unmuted: "%prefix%&7Auto announcements &aunmuted&7."
+
+board:
+  shown: "%prefix%&aScoreboard shown."
+  hidden: "%prefix%&7Scoreboard hidden."
+  ready: "&aREADY"
+  no-weapon: "&7None"
+
+help:
+  - "&8&m----------&r &b&lArsenalCore &8&m----------"
+  - "&f/daily &8- &7claim your daily reward"
+  - "&f/arsenal board &8- &7show/hide the scoreboard"
+  - "&f/arsenal mute &8- &7mute auto announcements"
+  - "&7&oAdmin (accounts.yml):"
+  - "&f/arsenal give <player> <weapon|all> [amount]"
+  - "&f/arsenal list"
+  - "&f/arsenal cooldown reset <player|all|global>"
+  - "&f/arsenal event <start <id>|stop|list>"
+  - "&f/arsenal reward <give <player|all> <id>|list>"
+  - "&f/arsenal announce <id> &8| &f/arsenal broadcast <msg>"
+  - "&f/arsenal reload"
+  - "&7&oConsole / panel only:"
+  - "&f/arsenal account <list|add|remove>"

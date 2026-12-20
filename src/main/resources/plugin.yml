@@ -1,0 +1,29 @@
+name: ArsenalCore
+version: '${project.version}'
+main: dev.buildwithbanerjee.arsenal.ArsenalPlugin
+api-version: '1.21'
+author: buildwithbanerjee
+description: 7 custom ability weapons, announcements, events, rewards, admin accounts and a scoreboard.
+
+commands:
+  arsenal:
+    description: Main ArsenalCore command.
+    usage: /arsenal help
+    aliases: [ars, weapons]
+  daily:
+    description: Claim your daily reward.
+    usage: /daily
+
+permissions:
+  arsenal.use:
+    description: Use custom weapon abilities.
+    default: true
+  arsenal.weapon.*:
+    description: Use every custom weapon.
+    default: true
+  arsenal.bypass.cooldown:
+    description: Ignore ability cooldowns (testing only).
+    default: false
+  arsenal.admin:
+    description: Admin commands, only used when require-listed-account is false in accounts.yml.
+    default: false
