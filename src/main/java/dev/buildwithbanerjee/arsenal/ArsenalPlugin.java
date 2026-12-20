@@ -8,6 +8,7 @@ import dev.buildwithbanerjee.arsenal.config.Messages;
 import dev.buildwithbanerjee.arsenal.config.YamlFile;
 import dev.buildwithbanerjee.arsenal.cooldown.CooldownManager;
 import dev.buildwithbanerjee.arsenal.event.EventManager;
+import dev.buildwithbanerjee.arsenal.progression.MasteryManager;
 import dev.buildwithbanerjee.arsenal.listener.PlayerListener;
 import dev.buildwithbanerjee.arsenal.listener.ProtectionListener;
 import dev.buildwithbanerjee.arsenal.util.DiscordWebhook;
@@ -43,6 +44,7 @@ public final class ArsenalPlugin extends JavaPlugin {
     private BoardManager board;
     private DiscordWebhook discord;
     private WatermarkManager watermark;
+    private MasteryManager mastery;
 
     @Override
     public void onEnable() {
@@ -69,6 +71,7 @@ public final class ArsenalPlugin extends JavaPlugin {
         announcements = new AnnouncementManager(this, announcementsFile);
         board = new BoardManager(this, scoreboardFile);
         watermark = new WatermarkManager(this);
+        mastery = new MasteryManager(this);
 
         getServer().getPluginManager().registerEvents(new WeaponListener(this), this);
         getServer().getPluginManager().registerEvents(new PlayerListener(this), this);
@@ -119,6 +122,9 @@ public final class ArsenalPlugin extends JavaPlugin {
         }
         if (rewards != null) {
             rewards.save();
+        }
+        if (mastery != null) {
+            mastery.save();
         }
     }
 
@@ -173,5 +179,9 @@ public final class ArsenalPlugin extends JavaPlugin {
 
     public DiscordWebhook discord() {
         return discord;
+    }
+
+    public MasteryManager mastery() {
+        return mastery;
     }
 }
