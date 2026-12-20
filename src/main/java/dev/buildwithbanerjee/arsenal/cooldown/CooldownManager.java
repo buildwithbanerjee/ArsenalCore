@@ -49,6 +49,21 @@ public class CooldownManager {
         }
     }
 
+    /** Removes a cooldown completely, used when an ability cannot execute. */
+    public void clear(UUID player, String key, boolean isGlobal) {
+        if (isGlobal) {
+            global.remove(key);
+            return;
+        }
+        Map<String, Long> playerCooldowns = players.get(player);
+        if (playerCooldowns != null) {
+            playerCooldowns.remove(key);
+            if (playerCooldowns.isEmpty()) {
+                players.remove(player, playerCooldowns);
+            }
+        }
+    }
+
     public void reset(UUID player) {
         players.remove(player);
     }
