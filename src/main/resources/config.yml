@@ -51,3 +51,13 @@ discord:
     event-start: true
     event-end: true
     ultimates: false
+
+watermark:
+  # Show a small developer credit in chat periodically.
+  enabled: true
+  # Time between messages. Default: 120 minutes (2 hours).
+  interval-minutes: 120
+  title: "⚔ ArsenalCore"
+  credit: "Made by the developers of Zyro Client"
+  discord-label: "Join our Discord"
+  discord-url: "https://discord.gg/M4JHKVfuAg"
