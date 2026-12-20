@@ -69,6 +69,38 @@ public class ArsenalCommand implements TabExecutor {
                         + " &8- &7" + plugin.weapons().all().size() + " weapons loaded"));
                 return true;
             }
+            case "mastery" -> {
+                if (!plugin.mastery().isEnabled()) {
+                    sender.sendMessage(Text.color("&cWeapon mastery is currently disabled."));
+                    return true;
+                }
+                if (!(sender instanceof Player viewer)) {
+                    if (args.length < 2) {
+                        plugin.messages().send(sender, "general.players-only");
+                        return true;
+                    }
+                    Player target = Bukkit.getPlayerExact(args[1]);
+                    if (target == null) {
+                        plugin.messages().send(sender, "general.player-not-found", "player", args[1]);
+                        return true;
+                    }
+                    plugin.mastery().show(sender, target);
+                    return true;
+                }
+                Player target = viewer;
+                if (args.length > 1) {
+                    if (!check(sender, "give")) {
+                        return true;
+                    }
+                    target = Bukkit.getPlayerExact(args[1]);
+                    if (target == null) {
+                        plugin.messages().send(sender, "general.player-not-found", "player", args[1]);
+                        return true;
+                    }
+                }
+                plugin.mastery().show(viewer, target);
+                return true;
+            }
             case "gui", "menu" -> {
                 if (!(sender instanceof Player player)) {
                     plugin.messages().send(sender, "general.players-only");
@@ -372,7 +404,7 @@ public class ArsenalCommand implements TabExecutor {
         }
         List<String> options = new ArrayList<>();
         if (args.length == 1) {
-            options.addAll(List.of("help", "board", "mute", "info"));
+            options.addAll(List.of("help", "board", "mute", "info", "mastery"));
             if (plugin.access().canUse(sender, "give")) {
                 options.addAll(List.of("give", "list", "gui"));
             }
@@ -397,6 +429,11 @@ public class ArsenalCommand implements TabExecutor {
         } else {
             String sub = args[0].toLowerCase(Locale.ROOT);
             switch (sub) {
+                case "mastery" -> {
+                    if (args.length == 2 && plugin.access().canUse(sender, "give")) {
+                        options.addAll(onlineNames());
+                    }
+                }
                 case "give" -> {
                     if (args.length == 2) {
                         options.addAll(onlineNames());

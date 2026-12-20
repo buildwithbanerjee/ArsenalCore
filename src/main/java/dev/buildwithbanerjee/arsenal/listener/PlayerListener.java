@@ -2,6 +2,7 @@ package dev.buildwithbanerjee.arsenal.listener;
 
 import dev.buildwithbanerjee.arsenal.ArsenalPlugin;
 import org.bukkit.entity.Player;
+import dev.buildwithbanerjee.arsenal.weapon.Weapon;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -44,8 +45,15 @@ public class PlayerListener implements Listener {
         plugin.events().recordKill(killer, event.getEntity());
         String mode = plugin.getConfig().getString("weapons.kill-counter", "PLAYERS").toUpperCase(java.util.Locale.ROOT);
         boolean count = mode.equals("ALL") || (mode.equals("PLAYERS") && event.getEntity() instanceof Player);
-        if (count && plugin.weapons().fromItem(killer.getInventory().getItemInMainHand()) != null) {
-            plugin.weapons().addKill(killer.getInventory().getItemInMainHand());
+        Weapon weapon = plugin.weapons().fromItem(killer.getInventory().getItemInMainHand());
+        if (weapon != null) {
+            if (count) {
+                plugin.weapons().addKill(killer.getInventory().getItemInMainHand());
+            }
+            if (!(event.getEntity() instanceof Player) || plugin.getConfig().getBoolean("mastery.xp-from-player-kills", true)) {
+                plugin.mastery().award(killer, weapon,
+                        plugin.getConfig().getLong("mastery.xp-per-kill", 25L), "kill");
+            }
         }
     }
 }

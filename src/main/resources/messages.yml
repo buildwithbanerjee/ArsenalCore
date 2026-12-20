@@ -43,6 +43,10 @@ weapon:
   received: "%prefix%&aYou received %weapon%&a!"
   list-header: "%prefix%&fCustom weapons:"
 
+mastery:
+  level-up: "%prefix%&b%weapon% &7reached mastery level &e%level%&7!"
+  xp-gain: "&b+%amount% XP &7for %weapon%"
+
 weather:
   clear: "&eClear"
   storm: "&9Storm"
@@ -97,6 +101,7 @@ help:
   - "&8&m----------&r &b&lArsenalCore &8&m----------"
   - "&f/daily &8- &7claim your daily reward"
   - "&f/arsenal board &8- &7show/hide the scoreboard"
+  - "&f/arsenal mastery [player] &8- &7view weapon mastery"
   - "&f/arsenal mute &8- &7mute auto announcements"
   - "&7&oAdmin (accounts.yml):"
   - "&f/arsenal give <player> <weapon|all> [amount]"

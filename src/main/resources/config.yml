@@ -51,3 +51,31 @@ discord:
     event-start: true
     event-end: true
     ultimates: false
+
+watermark:
+  # Show a small developer credit in chat periodically.
+  enabled: true
+  # Time between messages. Default: 120 minutes (2 hours).
+  interval-minutes: 120
+  title: "⚔ ArsenalCore"
+  credit: "Made by the developers of Zyro Client"
+  discord-label: "Join our Discord"
+  discord-url: "https://discord.gg/M4JHKVfuAg"
+
+# Weapon mastery progression (ArsenalCore 3.0)
+mastery:
+  enabled: true
+  # XP earned for each successful weapon ability.
+  xp-per-ability: 5
+  # XP earned for a kill while holding a custom weapon.
+  xp-per-kill: 25
+  # Player-versus-player kills can be disabled to prevent farming.
+  xp-from-player-kills: false
+  # Level 1 is the starting level. XP requirements rise by xp-growth each level.
+  max-level: 50
+  base-xp: 100
+  xp-growth: 50
+  # Optional small action-bar notice for every XP award.
+  show-xp-gain: false
+  # Show all weapons in /arsenal mastery, including untrained ones.
+  show-untrained: true

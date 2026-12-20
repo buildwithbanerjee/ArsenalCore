@@ -266,7 +266,7 @@ public class WeaponManager {
         }
         if (!fired) {
             // Nothing happened (for example no target in range) so give the cooldown back.
-            plugin.cooldowns().set(player.getUniqueId(), key(weapon, click), 1, global);
+            plugin.cooldowns().clear(player.getUniqueId(), key(weapon, click), global);
             return false;
         }
         plugin.messages().actionBar(player, "weapon.used", "ability", abilityName,
@@ -275,6 +275,8 @@ public class WeaponManager {
             plugin.discord().send("ultimates", plugin.messages().get("discord.ultimate",
                     "player", player.getName(), "ability", abilityName, "weapon", weapon.displayName()));
         }
+        plugin.mastery().award(player, weapon,
+                plugin.getConfig().getLong("mastery.xp-per-ability", 5L), "ability");
         scheduleReadyNotice(player, weapon, click, abilityName, cooldown);
         return true;
     }
