@@ -1,4 +1,4 @@
-# ArsenalCore
+# ArsenalCore 3.0
 
 [![Build](https://github.com/buildwithbanerjee/ArsenalCore/actions/workflows/build.yml/badge.svg)](https://github.com/buildwithbanerjee/ArsenalCore/actions/workflows/build.yml)
 
@@ -10,7 +10,7 @@ configured through `.yml` files, no code changes needed.
 - **Java:** 21
 - **Dependencies:** none (PlaceholderAPI optional)
 
-## New in 2.0
+## New in 3.0 (development)\n\n- **Weapon mastery progression** – every custom weapon tracks its own persistent XP and level for each player.\n- Successful ability use and eligible kills award configurable XP.\n- Mastery levels have configurable XP thresholds and a configurable level cap.\n- `/arsenal mastery` shows your mastery across all weapons; admins can inspect another online player with `/arsenal mastery <player>`.\n- Progress is saved to `plugins/ArsenalCore/data/mastery.yml` and survives restarts.\n\n## Existing 2.0 features
 
 - **Ability ready alerts** – sound + action bar + chat when a long cooldown (like the 30 minute ultimate) is ready again
 - **Event boss bar** – live countdown bar at the top of the screen during every event (colour/style per event)
@@ -25,7 +25,7 @@ configured through `.yml` files, no code changes needed.
 
 ## Installation
 
-1. Download `ArsenalCore-2.0.0.jar` (or build it, see below).
+1. Download `ArsenalCore-3.0.0.jar` (or build it, see below).
 2. Upload it to the server's `plugins/` folder (Pterodactyl: **File Manager → plugins → Upload**).
 3. Restart the server. The folder `plugins/ArsenalCore/` is created with all the config files.
 4. Open `plugins/ArsenalCore/accounts.yml` in the panel and put **your own Minecraft name and UUID** in the
@@ -148,7 +148,7 @@ Players can hide it with `/arsenal board`; it can be turned off per world.
 | Command | Who | What |
 |---|---|---|
 | `/daily` | everyone | claim the daily reward |
-| `/arsenal board` | everyone | show/hide scoreboard |
+| `/arsenal board` | everyone | show/hide scoreboard |\n| `/arsenal mastery [player]` | everyone; other-player lookup requires admin | view weapon mastery |
 | `/arsenal mute` | everyone | mute auto announcements |
 | `/arsenal give <player> <weapon\|all> [amount]` | admin | give weapons |
 | `/arsenal gui` | admin | weapon menu (click to get) |
@@ -179,7 +179,7 @@ Aliases: `/ars`, `/weapons`. Tab completion is included.
 ```
 mvn package
 ```
-The jar is created in `target/ArsenalCore-2.0.0.jar`.
+The jar is created in `target/ArsenalCore-3.0.0.jar`.
 
 ### Automatic builds (GitHub Actions)
 
