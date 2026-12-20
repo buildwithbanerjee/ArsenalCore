@@ -266,7 +266,7 @@ public class WeaponManager {
         }
         if (!fired) {
             // Nothing happened (for example no target in range) so give the cooldown back.
-            plugin.cooldowns().set(player.getUniqueId(), key(weapon, click), 1, global);
+            plugin.cooldowns().clear(player.getUniqueId(), key(weapon, click), global);
             return false;
         }
         plugin.messages().actionBar(player, "weapon.used", "ability", abilityName,
