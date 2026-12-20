@@ -5,7 +5,8 @@
 #    %player% %online% %max_players% %world% %ping% %health%
 #    %kills% %mob_kills% %deaths%
 #    %weapon% %left_ability% %right_ability% %left_cooldown% %right_cooldown%
-#    %event% %event_time% %event_kills% %daily%
+#    %event% %event_time% %event_kills% %daily% %weapon_kills%
+#    + any PlaceholderAPI placeholder if PlaceholderAPI is installed (e.g. %vault_eco_balance%)
 #  Players can hide it with /arsenal board
 # =====================================================================
 

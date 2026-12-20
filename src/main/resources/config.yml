@@ -15,6 +15,15 @@ weapons:
   # Stop chests/doors/buttons opening when you right-click them with a weapon.
   block-interact-on-right-click: true
 
+  # Soulbound: players keep their custom weapons when they die.
+  keep-on-death: true
+
+  # Stop players from dropping (Q) custom weapons.
+  prevent-drop: false
+
+  # Count kills on each weapon (shown in its lore with %kills%): ALL, PLAYERS or OFF
+  kill-counter: PLAYERS
+
   # Worlds where the weapons do nothing (for example a lobby or spawn world).
   disabled-worlds:
     - lobby
@@ -25,3 +34,20 @@ cooldowns:
   save-longer-than-seconds: 60
   # How often cooldowns and reward data are saved, in seconds.
   autosave-seconds: 300
+
+notifications:
+  # Tell the player when a long cooldown (like the 30 minute ultimate) is ready again.
+  ability-ready: true
+  ready-min-seconds: 30
+  ready-sound: "entity.player.levelup"
+
+discord:
+  # Post events and ultimates to a Discord channel.
+  # Discord: Channel settings -> Integrations -> Webhooks -> New Webhook -> Copy URL
+  enabled: false
+  webhook-url: ""
+  username: "ArsenalCore"
+  send:
+    event-start: true
+    event-end: true
+    ultimates: false

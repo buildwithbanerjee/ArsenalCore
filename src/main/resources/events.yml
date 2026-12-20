@@ -12,6 +12,8 @@
 #  effects: potion effects given to everyone online during the event (name:level)
 #  count-kills: ALL, PLAYERS, MOBS or NONE  (used for the top 3 rewards)
 #  rewards: reward ids from rewards.yml
+#  bossbar: countdown bar at the top of the screen. color: PINK BLUE RED GREEN YELLOW PURPLE WHITE
+#           style: SOLID SEGMENTED_6 SEGMENTED_10 SEGMENTED_12 SEGMENTED_20
 #  End message placeholders: %top1% %top1_kills% %top2% %top2_kills% %top3% %top3_kills%
 # =====================================================================
 
@@ -21,6 +23,11 @@ settings:
 events:
 
   power_hour:
+    bossbar:
+      enabled: true
+      color: YELLOW
+      style: SEGMENTED_10
+      title: "%event% &7- &f%time% left"
     display-name: "&e&lPOWER HOUR"
     duration-seconds: 900
     weapon-cooldown-multiplier: 0.5
@@ -54,6 +61,11 @@ events:
       top-3: event_third
 
   pvp_frenzy:
+    bossbar:
+      enabled: true
+      color: RED
+      style: SEGMENTED_10
+      title: "%event% &7- &f%time% left"
     display-name: "&c&lPVP FRENZY"
     duration-seconds: 600
     weapon-cooldown-multiplier: 1.0
@@ -79,6 +91,11 @@ events:
       top-3: event_third
 
   mob_hunt:
+    bossbar:
+      enabled: true
+      color: GREEN
+      style: SEGMENTED_10
+      title: "%event% &7- &f%time% left"
     display-name: "&2&lMOB HUNT"
     duration-seconds: 600
     weapon-cooldown-multiplier: 0.75

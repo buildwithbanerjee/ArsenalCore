@@ -153,7 +153,7 @@ public class BoardManager {
                 continue;
             }
             if (i < count) {
-                team.setPrefix(Text.color(Text.replace(lines.get(i), ph)));
+                team.setPrefix(Text.color(dev.buildwithbanerjee.arsenal.util.PapiHook.apply(player, Text.replace(lines.get(i), ph))));
                 objective.getScore(entry(i)).setScore(count - i);
             } else {
                 board.resetScores(entry(i));
@@ -172,6 +172,7 @@ public class BoardManager {
         ph.put("kills", String.valueOf(player.getStatistic(Statistic.PLAYER_KILLS)));
         ph.put("mob_kills", String.valueOf(player.getStatistic(Statistic.MOB_KILLS)));
         ph.put("deaths", String.valueOf(player.getStatistic(Statistic.DEATHS)));
+        ph.put("weapon_kills", String.valueOf(plugin.weapons().kills(player.getInventory().getItemInMainHand())));
         ph.put("event", plugin.events().activeDisplayName());
         ph.put("event_time", plugin.events().timeLeft());
         ph.put("event_kills", String.valueOf(plugin.events().eventKills(player)));

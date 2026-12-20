@@ -32,7 +32,12 @@ weapon:
   disabled-world: "&cWeapons are disabled in this world."
   no-target: "&cNo target in sight."
   no-space: "&cNo space to teleport."
+  ready-actionbar: "&a&l%ability% &ais ready!"
+  cannot-drop: "&cYou cannot drop custom weapons."
   # chat
+  ready: "%prefix%%weapon% &8» &a%ability% &7is ready to use again!"
+  cannot-craft: "%prefix%&cYou are not allowed to craft this weapon."
+  crafted: "%prefix%&aYou crafted %weapon%&a!"
   unknown: "%prefix%&cUnknown weapon &f%weapon%&c. Use &f/arsenal list"
   given: "%prefix%&aGave %weapon% &ato &f%player%&a."
   received: "%prefix%&aYou received %weapon%&a!"
@@ -78,6 +83,16 @@ board:
   ready: "&aREADY"
   no-weapon: "&7None"
 
+gui:
+  title: "&8Arsenal &7- &fWeapons"
+  click-to-get: "&eClick to receive this weapon"
+
+# Sent to Discord when discord.enabled is true in config.yml (colours are removed automatically)
+discord:
+  ultimate: "%player% used %ability% (%weapon%)"
+  event-start: ":tada: %event% has started! Duration: %duration%"
+  event-end: ":trophy: %event% is over! Winner: %top1% (%top1_kills% kills)"
+
 help:
   - "&8&m----------&r &b&lArsenalCore &8&m----------"
   - "&f/daily &8- &7claim your daily reward"
@@ -85,6 +100,7 @@ help:
   - "&f/arsenal mute &8- &7mute auto announcements"
   - "&7&oAdmin (accounts.yml):"
   - "&f/arsenal give <player> <weapon|all> [amount]"
+  - "&f/arsenal gui &8- &7weapon menu"
   - "&f/arsenal list"
   - "&f/arsenal cooldown reset <player|all|global>"
   - "&f/arsenal event <start <id>|stop|list>"

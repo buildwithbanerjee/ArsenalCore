@@ -6,13 +6,24 @@ configured through `.yml` files, no code changes needed.
 
 - **Server:** Paper (or Purpur/Pufferfish) **1.21.1 – 1.21.x**
 - **Java:** 21
-- **Dependencies:** none
+- **Dependencies:** none (PlaceholderAPI optional)
+
+## New in 2.0
+
+- **Ability ready alerts** – sound + action bar + chat when a long cooldown (like the 30 minute ultimate) is ready again
+- **Event boss bar** – live countdown bar at the top of the screen during every event (colour/style per event)
+- **Soulbound weapons** – players keep their custom weapons on death; optional "cannot drop" mode
+- **Kill counter on weapons** – every weapon tracks its own kills and shows them in its lore
+- **Admin weapon menu** – `/arsenal gui` opens a chest menu; click a weapon to get it
+- **Crafting recipes** – optional per-weapon recipes in `weapons.yml` with `arsenal.craft.<id>` permissions
+- **Discord webhook** – post event start/end (and optionally ultimates) to a Discord channel
+- **PlaceholderAPI support** – any PAPI placeholder (money, rank, ...) works in the scoreboard and announcements
 
 ---
 
 ## Installation
 
-1. Download `ArsenalCore-1.0.0.jar` (or build it, see below).
+1. Download `ArsenalCore-2.0.0.jar` (or build it, see below).
 2. Upload it to the server's `plugins/` folder (Pterodactyl: **File Manager → plugins → Upload**).
 3. Restart the server. The folder `plugins/ArsenalCore/` is created with all the config files.
 4. Open `plugins/ArsenalCore/accounts.yml` in the panel and put **your own Minecraft name and UUID** in the
@@ -63,6 +74,9 @@ Colours: `&a`, `&l`, … and hex colours like `&#FFAA00`.
 - Stop chests/doors opening when right-clicking with a weapon
 - Worlds where weapons are disabled (e.g. `lobby`)
 - How often cooldowns are saved
+- Soulbound weapons (`keep-on-death`), `prevent-drop`, weapon `kill-counter`
+- Ability-ready alerts (`notifications`)
+- Discord webhook (`discord.enabled`, `webhook-url`, what to post)
 
 ### `weapons.yml` – the 7 weapons
 For every weapon: name, material, lore, resource-pack `custom-model-data`, glow, unbreakable, and for each click:
@@ -135,6 +149,7 @@ Players can hide it with `/arsenal board`; it can be turned off per world.
 | `/arsenal board` | everyone | show/hide scoreboard |
 | `/arsenal mute` | everyone | mute auto announcements |
 | `/arsenal give <player> <weapon\|all> [amount]` | admin | give weapons |
+| `/arsenal gui` | admin | weapon menu (click to get) |
 | `/arsenal list` | admin | list weapons |
 | `/arsenal cooldown reset <player\|all\|global>` | admin | reset cooldowns |
 | `/arsenal event <start <id>\|stop [norewards]\|list>` | admin | events |
@@ -151,6 +166,7 @@ Aliases: `/ars`, `/weapons`. Tab completion is included.
 |---|---|---|
 | `arsenal.use` | everyone | use weapon abilities |
 | `arsenal.weapon.<id>` / `arsenal.weapon.*` | everyone | use a specific weapon (take it away to lock a weapon for a rank) |
+| `arsenal.craft.<id>` / `arsenal.craft.*` | everyone | craft a weapon whose recipe is enabled |
 | `arsenal.bypass.cooldown` | nobody | ignore cooldowns (testing) |
 | `arsenal.admin` | nobody | only used if `require-listed-account: false` |
 
@@ -161,7 +177,7 @@ Aliases: `/ars`, `/weapons`. Tab completion is included.
 ```
 mvn package
 ```
-The jar is created in `target/ArsenalCore-1.0.0.jar`.
+The jar is created in `target/ArsenalCore-2.0.0.jar`.
 
 ---
 

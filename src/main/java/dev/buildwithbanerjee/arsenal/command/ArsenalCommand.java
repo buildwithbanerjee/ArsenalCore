@@ -69,6 +69,17 @@ public class ArsenalCommand implements TabExecutor {
                         + " &8- &7" + plugin.weapons().all().size() + " weapons loaded"));
                 return true;
             }
+            case "gui", "menu" -> {
+                if (!(sender instanceof Player player)) {
+                    plugin.messages().send(sender, "general.players-only");
+                    return true;
+                }
+                if (!check(sender, "give")) {
+                    return true;
+                }
+                new dev.buildwithbanerjee.arsenal.gui.WeaponMenu(plugin).open(player);
+                return true;
+            }
             case "list" -> {
                 if (!check(sender, "give")) {
                     return true;
@@ -363,7 +374,7 @@ public class ArsenalCommand implements TabExecutor {
         if (args.length == 1) {
             options.addAll(List.of("help", "board", "mute", "info"));
             if (plugin.access().canUse(sender, "give")) {
-                options.addAll(List.of("give", "list"));
+                options.addAll(List.of("give", "list", "gui"));
             }
             if (plugin.access().canUse(sender, "cooldown")) {
                 options.add("cooldown");
@@ -413,7 +424,7 @@ public class ArsenalCommand implements TabExecutor {
                 }
                 case "reward" -> {
                     if (args.length == 2) {
-                        options.addAll(List.of("give", "list"));
+                        options.addAll(List.of("give", "list", "gui"));
                     } else if (args.length == 3 && args[1].equalsIgnoreCase("give")) {
                         options.addAll(onlineNames());
                         options.add("all");

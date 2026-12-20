@@ -9,6 +9,9 @@ import dev.buildwithbanerjee.arsenal.config.YamlFile;
 import dev.buildwithbanerjee.arsenal.cooldown.CooldownManager;
 import dev.buildwithbanerjee.arsenal.event.EventManager;
 import dev.buildwithbanerjee.arsenal.listener.PlayerListener;
+import dev.buildwithbanerjee.arsenal.listener.ProtectionListener;
+import dev.buildwithbanerjee.arsenal.util.DiscordWebhook;
+import dev.buildwithbanerjee.arsenal.util.PapiHook;
 import dev.buildwithbanerjee.arsenal.listener.WeaponListener;
 import dev.buildwithbanerjee.arsenal.reward.RewardManager;
 import dev.buildwithbanerjee.arsenal.weapon.WeaponManager;
@@ -37,6 +40,7 @@ public final class ArsenalPlugin extends JavaPlugin {
     private EventManager events;
     private RewardManager rewards;
     private BoardManager board;
+    private DiscordWebhook discord;
 
     @Override
     public void onEnable() {
@@ -52,6 +56,7 @@ public final class ArsenalPlugin extends JavaPlugin {
         accountsFile = new YamlFile(this, "accounts.yml");
         scoreboardFile = new YamlFile(this, "scoreboard.yml");
 
+        discord = new DiscordWebhook(this);
         messages = new Messages(messagesFile);
         access = new AccessManager(this, accountsFile);
         cooldowns = new CooldownManager(this);
@@ -64,6 +69,7 @@ public final class ArsenalPlugin extends JavaPlugin {
 
         getServer().getPluginManager().registerEvents(new WeaponListener(this), this);
         getServer().getPluginManager().registerEvents(new PlayerListener(this), this);
+        getServer().getPluginManager().registerEvents(new ProtectionListener(this), this);
 
         ArsenalCommand command = new ArsenalCommand(this);
         for (String name : new String[]{"arsenal", "daily"}) {
@@ -84,6 +90,9 @@ public final class ArsenalPlugin extends JavaPlugin {
             rewards.save();
         }, saveTicks, saveTicks);
 
+        if (PapiHook.isEnabled()) {
+            getLogger().info("PlaceholderAPI found - its placeholders work in the scoreboard and announcements.");
+        }
         getLogger().info("ArsenalCore enabled with " + weapons.all().size() + " weapons.");
     }
 
@@ -151,5 +160,9 @@ public final class ArsenalPlugin extends JavaPlugin {
 
     public BoardManager board() {
         return board;
+    }
+
+    public DiscordWebhook discord() {
+        return discord;
     }
 }

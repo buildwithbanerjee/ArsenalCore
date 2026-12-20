@@ -12,7 +12,10 @@
 #  sound: any Minecraft sound key, for example "entity.lightning_bolt.thunder"
 #  Colours: &a &b &c ... and hex like &#FFAA00
 #
-#  Give a weapon:  /arsenal give <player> <weapon-id>
+#  Give a weapon:  /arsenal give <player> <weapon-id>   or open the menu: /arsenal gui
+#
+#  recipe: (optional) lets players craft the weapon. Permission: arsenal.craft.<id>
+#  %kills% in the lore shows how many kills the weapon has (see kill-counter in config.yml)
 # =====================================================================
 
 weapons:
@@ -34,6 +37,8 @@ weapons:
       - ""
       - "&eRight Click &8» &f%right_name% &8(&7%right_cooldown%&8)"
       - "&7Changes the weather: clear <-> storm."
+      - ""
+      - "&8Kills: &7%kills%"
     left-click:
       name: "Lightning Strike"
       cooldown: 5
@@ -51,6 +56,17 @@ weapons:
       weather-duration-seconds: 600
       broadcast: true
       sound: "entity.lightning_bolt.thunder"
+    # Example crafting recipe (off by default). Each row is 3 symbols, space = empty slot.
+    recipe:
+      enabled: false
+      shape:
+        - " N "
+        - " L "
+        - " S "
+      ingredients:
+        N: NETHER_STAR
+        L: LIGHTNING_ROD
+        S: NETHERITE_SWORD
 
   # 2 ------------------------------------------------------------------
   inferno_blade:
@@ -69,6 +85,8 @@ weapons:
       - ""
       - "&6Right Click &8» &f%right_name% &8(&7%right_cooldown%&8)"
       - "&7A ring of fire burns and pushes back everyone nearby."
+      - ""
+      - "&8Kills: &7%kills%"
     left-click:
       name: "Fireball"
       cooldown: 5
@@ -103,6 +121,8 @@ weapons:
       - ""
       - "&bRight Click &8» &f%right_name% &8(&7%right_cooldown%&8)"
       - "&7Freezes everyone around you in a blizzard."
+      - ""
+      - "&8Kills: &7%kills%"
     left-click:
       name: "Ice Shard"
       cooldown: 5
@@ -139,6 +159,8 @@ weapons:
       - ""
       - "&5Right Click &8» &f%right_name% &8(&7%right_cooldown%&8)"
       - "&7Invisibility + speed, and blinds nearby enemies."
+      - ""
+      - "&8Kills: &7%kills%"
     left-click:
       name: "Shadow Step"
       cooldown: 5
@@ -171,6 +193,8 @@ weapons:
       - ""
       - "&aRight Click &8» &f%right_name% &8(&7%right_cooldown%&8)"
       - "&7Leaves a toxic cloud that poisons enemies (not you)."
+      - ""
+      - "&8Kills: &7%kills%"
     left-click:
       name: "Venom Dart"
       cooldown: 5
@@ -206,6 +230,8 @@ weapons:
       - ""
       - "&2Right Click &8» &f%right_name% &8(&7%right_cooldown%&8)"
       - "&7Launches everyone nearby into the air."
+      - ""
+      - "&8Kills: &7%kills%"
     left-click:
       name: "Shockwave"
       cooldown: 5
@@ -240,6 +266,8 @@ weapons:
       - ""
       - "&dRight Click &8» &f%right_name% &8(&7%right_cooldown%&8)"
       - "&7Turns day into night (or night into day) + strength."
+      - ""
+      - "&8Kills: &7%kills%"
     left-click:
       name: "Soul Drain"
       cooldown: 5

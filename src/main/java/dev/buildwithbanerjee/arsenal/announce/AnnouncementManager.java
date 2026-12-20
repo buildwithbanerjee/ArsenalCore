@@ -83,7 +83,7 @@ public class AnnouncementManager {
             Map<String, String> ph = Map.of("player", player.getName(),
                     "online", String.valueOf(Bukkit.getOnlinePlayers().size()));
             for (String line : a.getStringList("lines")) {
-                player.sendMessage(Text.color(Text.replace(line, ph)));
+                player.sendMessage(Text.color(dev.buildwithbanerjee.arsenal.util.PapiHook.apply(player, Text.replace(line, ph))));
             }
             String title = a.getString("title", "");
             String subtitle = a.getString("subtitle", "");

@@ -3,6 +3,7 @@ version: '${project.version}'
 main: dev.buildwithbanerjee.arsenal.ArsenalPlugin
 api-version: '1.21'
 author: buildwithbanerjee
+softdepend: [PlaceholderAPI]
 description: 7 custom ability weapons, announcements, events, rewards, admin accounts and a scoreboard.
 
 commands:
@@ -20,6 +21,9 @@ permissions:
     default: true
   arsenal.weapon.*:
     description: Use every custom weapon.
+    default: true
+  arsenal.craft.*:
+    description: Craft weapons that have a recipe enabled.
     default: true
   arsenal.bypass.cooldown:
     description: Ignore ability cooldowns (testing only).

@@ -32,13 +32,20 @@ public class PlayerListener implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         plugin.board().remove(event.getPlayer());
+        plugin.events().removeFromBossBar(event.getPlayer());
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onDeath(EntityDeathEvent event) {
         Player killer = event.getEntity().getKiller();
-        if (killer != null) {
-            plugin.events().recordKill(killer, event.getEntity());
+        if (killer == null) {
+            return;
+        }
+        plugin.events().recordKill(killer, event.getEntity());
+        String mode = plugin.getConfig().getString("weapons.kill-counter", "PLAYERS").toUpperCase(java.util.Locale.ROOT);
+        boolean count = mode.equals("ALL") || (mode.equals("PLAYERS") && event.getEntity() instanceof Player);
+        if (count && plugin.weapons().fromItem(killer.getInventory().getItemInMainHand()) != null) {
+            plugin.weapons().addKill(killer.getInventory().getItemInMainHand());
         }
     }
 }

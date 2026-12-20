@@ -4,8 +4,10 @@ import dev.buildwithbanerjee.arsenal.ArsenalPlugin;
 import dev.buildwithbanerjee.arsenal.config.YamlFile;
 import dev.buildwithbanerjee.arsenal.util.Text;
 import dev.buildwithbanerjee.arsenal.util.TimeUtil;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
@@ -29,6 +31,8 @@ public class WeaponManager {
     private final ArsenalPlugin plugin;
     private final YamlFile file;
     private final NamespacedKey weaponKey;
+    private final NamespacedKey killsKey;
+    private final List<NamespacedKey> recipeKeys = new ArrayList<>();
     private final Map<String, Weapon> weapons = new LinkedHashMap<>();
     private final WeaponAbilities abilities;
 
@@ -36,6 +40,7 @@ public class WeaponManager {
         this.plugin = plugin;
         this.file = file;
         this.weaponKey = new NamespacedKey(plugin, "weapon");
+        this.killsKey = new NamespacedKey(plugin, "kills");
         this.abilities = new WeaponAbilities(plugin);
         load();
     }
@@ -60,6 +65,51 @@ public class WeaponManager {
             weapons.put(id.toLowerCase(), new Weapon(id.toLowerCase(), type, section));
         }
         plugin.getLogger().info("Loaded " + weapons.size() + " custom weapons.");
+        registerRecipes();
+    }
+
+    /** Optional crafting recipes from weapons.yml (recipe: section). Re-registered on every reload. */
+    private void registerRecipes() {
+        for (NamespacedKey key : recipeKeys) {
+            Bukkit.removeRecipe(key);
+        }
+        recipeKeys.clear();
+        for (Weapon weapon : weapons.values()) {
+            ConfigurationSection r = weapon.section().getConfigurationSection("recipe");
+            if (r == null || !r.getBoolean("enabled", false)) {
+                continue;
+            }
+            List<String> shape = r.getStringList("shape");
+            ConfigurationSection ingredients = r.getConfigurationSection("ingredients");
+            if (shape.isEmpty() || shape.size() > 3 || ingredients == null) {
+                plugin.getLogger().warning("Recipe for '" + weapon.id() + "' needs a shape (1-3 rows) and ingredients.");
+                continue;
+            }
+            NamespacedKey key = new NamespacedKey(plugin, "weapon_" + weapon.id());
+            try {
+                ShapedRecipe recipe = new ShapedRecipe(key, createItem(weapon, 1));
+                recipe.shape(shape.toArray(new String[0]));
+                for (String symbol : ingredients.getKeys(false)) {
+                    Material material = Material.matchMaterial(ingredients.getString(symbol, ""));
+                    if (symbol.length() != 1 || material == null) {
+                        throw new IllegalArgumentException("bad ingredient '" + symbol + "'");
+                    }
+                    recipe.setIngredient(symbol.charAt(0), material);
+                }
+                if (Bukkit.addRecipe(recipe)) {
+                    recipeKeys.add(key);
+                }
+            } catch (IllegalArgumentException | IllegalStateException e) {
+                plugin.getLogger().warning("Recipe for '" + weapon.id() + "' is invalid: " + e.getMessage());
+            }
+        }
+        if (!recipeKeys.isEmpty()) {
+            plugin.getLogger().info("Registered " + recipeKeys.size() + " weapon crafting recipes.");
+        }
+    }
+
+    public boolean isWeaponRecipe(NamespacedKey key) {
+        return recipeKeys.contains(key);
     }
 
     public Collection<Weapon> all() {
@@ -86,15 +136,7 @@ public class WeaponManager {
             return item;
         }
         meta.setDisplayName(Text.color(weapon.displayName()));
-        List<String> lore = new ArrayList<>();
-        for (String line : s.getStringList("lore")) {
-            lore.add(Text.color(line
-                    .replace("%left_name%", weapon.leftName())
-                    .replace("%right_name%", weapon.rightName())
-                    .replace("%left_cooldown%", TimeUtil.format(weapon.leftCooldownMillis()))
-                    .replace("%right_cooldown%", TimeUtil.format(weapon.rightCooldownMillis()))));
-        }
-        meta.setLore(lore);
+        meta.setLore(buildLore(weapon, 0));
         int model = s.getInt("custom-model-data", 0);
         if (model > 0) {
             meta.setCustomModelData(model);
@@ -109,6 +151,41 @@ public class WeaponManager {
         meta.getPersistentDataContainer().set(weaponKey, PersistentDataType.STRING, weapon.id());
         item.setItemMeta(meta);
         return item;
+    }
+
+    private List<String> buildLore(Weapon weapon, int kills) {
+        List<String> lore = new ArrayList<>();
+        for (String line : weapon.section().getStringList("lore")) {
+            lore.add(Text.color(line
+                    .replace("%left_name%", weapon.leftName())
+                    .replace("%right_name%", weapon.rightName())
+                    .replace("%left_cooldown%", TimeUtil.format(weapon.leftCooldownMillis()))
+                    .replace("%right_cooldown%", TimeUtil.format(weapon.rightCooldownMillis()))
+                    .replace("%kills%", String.valueOf(kills))));
+        }
+        return lore;
+    }
+
+    public int kills(ItemStack item) {
+        if (item == null || !item.hasItemMeta()) {
+            return 0;
+        }
+        Integer k = item.getItemMeta().getPersistentDataContainer().get(killsKey, PersistentDataType.INTEGER);
+        return k == null ? 0 : k;
+    }
+
+    /** Adds one kill to the weapon in hand and refreshes its lore. */
+    public int addKill(ItemStack item) {
+        Weapon weapon = fromItem(item);
+        if (weapon == null) {
+            return 0;
+        }
+        ItemMeta meta = item.getItemMeta();
+        int kills = kills(item) + 1;
+        meta.getPersistentDataContainer().set(killsKey, PersistentDataType.INTEGER, kills);
+        meta.setLore(buildLore(weapon, kills));
+        item.setItemMeta(meta);
+        return kills;
     }
 
     public Weapon fromItem(ItemStack item) {
@@ -126,6 +203,27 @@ public class WeaponManager {
     public long remaining(Player player, Weapon weapon, Click click) {
         boolean global = click == Click.LEFT ? weapon.leftGlobal() : weapon.rightGlobal();
         return plugin.cooldowns().remaining(player.getUniqueId(), key(weapon, click), global);
+    }
+
+    /** Tells the player (sound + action bar + chat) when a long cooldown is over. */
+    private void scheduleReadyNotice(Player player, Weapon weapon, Click click, String abilityName, long cooldown) {
+        long minimum = plugin.getConfig().getLong("notifications.ready-min-seconds", 30) * 1000L;
+        if (!plugin.getConfig().getBoolean("notifications.ability-ready", true) || cooldown < minimum) {
+            return;
+        }
+        java.util.UUID id = player.getUniqueId();
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            Player p = Bukkit.getPlayer(id);
+            if (p == null || remaining(p, weapon, click) > 0) {
+                return;
+            }
+            plugin.messages().send(p, "weapon.ready", "ability", abilityName, "weapon", Text.color(weapon.displayName()));
+            plugin.messages().actionBar(p, "weapon.ready-actionbar", "ability", abilityName);
+            String sound = plugin.getConfig().getString("notifications.ready-sound", "entity.player.levelup");
+            if (sound != null && !sound.isEmpty()) {
+                p.playSound(p.getLocation(), sound, 1f, 1.2f);
+            }
+        }, cooldown / 50L + 1L);
     }
 
     private String key(Weapon weapon, Click click) {
@@ -173,6 +271,11 @@ public class WeaponManager {
         }
         plugin.messages().actionBar(player, "weapon.used", "ability", abilityName,
                 "time", TimeUtil.format(cooldown));
+        if (click == Click.RIGHT) {
+            plugin.discord().send("ultimates", plugin.messages().get("discord.ultimate",
+                    "player", player.getName(), "ability", abilityName, "weapon", weapon.displayName()));
+        }
+        scheduleReadyNotice(player, weapon, click, abilityName, cooldown);
         return true;
     }
 }

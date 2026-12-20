@@ -14,6 +14,9 @@ import org.bukkit.potion.PotionEffectType;
 import org.bukkit.Registry;
 import org.bukkit.NamespacedKey;
 import org.bukkit.scheduler.BukkitTask;
+import org.bukkit.boss.BarColor;
+import org.bukkit.boss.BarStyle;
+import org.bukkit.boss.BossBar;
 
 import java.time.Duration;
 import java.time.LocalTime;
@@ -42,6 +45,8 @@ public class EventManager {
     private String activeId;
     private long endsAt;
     private String lastMinuteChecked = "";
+    private BossBar bossBar;
+    private long startedAt;
 
     public EventManager(ArsenalPlugin plugin, YamlFile file) {
         this.plugin = plugin;
@@ -108,6 +113,7 @@ public class EventManager {
                 stopEvent(true);
             } else {
                 applyEffects();
+                updateBossBar();
             }
             return;
         }
@@ -148,6 +154,8 @@ public class EventManager {
         endsAt = System.currentTimeMillis() + s.getLong("duration-seconds", 600) * 1000L;
         lastRun.put(id, System.currentTimeMillis());
         kills.clear();
+        startedAt = System.currentTimeMillis();
+        createBossBar(s);
         Map<String, String> ph = Map.of("event", Text.color(s.getString("display-name", id)),
                 "duration", TimeUtil.format(endsAt - System.currentTimeMillis()));
         for (String line : s.getStringList("start-messages")) {
@@ -158,6 +166,8 @@ public class EventManager {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), Text.replace(cmd, ph));
         }
         applyEffects();
+        plugin.discord().send("event-start", plugin.messages().get("discord.event-start",
+                "event", s.getString("display-name", id), "duration", ph.get("duration")));
         plugin.getLogger().info("Event started: " + id);
         return true;
     }
@@ -169,6 +179,10 @@ public class EventManager {
         String id = activeId;
         ConfigurationSection s = section(id);
         activeId = null;
+        if (bossBar != null) {
+            bossBar.removeAll();
+            bossBar = null;
+        }
         Map<String, String> ph = new HashMap<>();
         ph.put("event", Text.color(s.getString("display-name", id)));
 
@@ -212,8 +226,58 @@ public class EventManager {
             }
         }
         kills.clear();
+        plugin.discord().send("event-end", plugin.messages().get("discord.event-end",
+                "event", s.getString("display-name", id), "top1", ph.get("top1"), "top1_kills", ph.get("top1_kills")));
         plugin.getLogger().info("Event ended: " + id);
         return true;
+    }
+
+    private void createBossBar(ConfigurationSection s) {
+        if (bossBar != null) {
+            bossBar.removeAll();
+            bossBar = null;
+        }
+        if (!s.getBoolean("bossbar.enabled", true)) {
+            return;
+        }
+        BarColor color;
+        BarStyle style;
+        try {
+            color = BarColor.valueOf(s.getString("bossbar.color", "YELLOW").toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException e) {
+            color = BarColor.YELLOW;
+        }
+        try {
+            style = BarStyle.valueOf(s.getString("bossbar.style", "SEGMENTED_10").toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException e) {
+            style = BarStyle.SOLID;
+        }
+        bossBar = Bukkit.createBossBar("", color, style);
+        updateBossBar();
+    }
+
+    private void updateBossBar() {
+        if (bossBar == null || activeId == null) {
+            return;
+        }
+        ConfigurationSection s = section(activeId);
+        long total = Math.max(1, endsAt - startedAt);
+        long left = Math.max(0, endsAt - System.currentTimeMillis());
+        bossBar.setProgress(Math.max(0.0, Math.min(1.0, left / (double) total)));
+        String title = s.getString("bossbar.title", "%event% &7- &f%time% left");
+        bossBar.setTitle(Text.color(title.replace("%event%", s.getString("display-name", activeId))
+                .replace("%time%", TimeUtil.format(left))));
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            if (!bossBar.getPlayers().contains(p)) {
+                bossBar.addPlayer(p);
+            }
+        }
+    }
+
+    public void removeFromBossBar(Player player) {
+        if (bossBar != null) {
+            bossBar.removePlayer(player);
+        }
     }
 
     private void showTitle(String title, String subtitle, Map<String, String> ph) {
